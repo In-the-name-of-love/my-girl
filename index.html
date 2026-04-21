@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Para Você ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{height:100vh;overflow:hidden;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ff4d88,#ff99bb,#ffd6e7);display:flex;align-items:center;justify-content:center;position:relative} .center{position:relative;z-index:2;text-align:center;color:#fff;padding:30px 40px;border-radius:28px;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);box-shadow:0 20px 60px rgba(0,0,0,.2)} h1{font-size:3rem;margin-bottom:10px;text-shadow:0 0 18px rgba(255,255,255,.7)} p{font-size:1.3rem;opacity:.95}.heart{position:absolute;color:#fff;animation:float linear infinite;opacity:.8}.msg{position:absolute;color:#fff;font-weight:bold;opacity:.45;animation:drift linear infinite;white-space:nowrap} @keyframes float{from{transform:translateY(110vh) scale(.6)}to{transform:translateY(-10vh) scale(1.4)}} @keyframes drift{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}} .pulse{animation:pulse 1.8s infinite} @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}} button{margin-top:18px;padding:12px 18px;border:none;border-radius:999px;background:#fff;color:#ff4d88;font-weight:bold;cursor:pointer} button:hover{transform:scale(1.05)} audio{display:none}
+</style>
+</head>
+<body>
+<div class='center pulse'>
+<h1>Nunuely ❤️</h1>
+<p>Você é a razão do meu sorriso todos os dias.</p>
+<button onclick='surpresa()'>Clique para Surpresa</button>
+</div>
+<script>
+const frases=['Eu te amo','Eu te vivo','Meu presentinho de mamãe Obá','Perfeita','Linda', 'Maravilhosa', 'A mais mais linda'];
+function criarCoracao(){const c=document.createElement('div');c.className='heart';c.innerHTML='❤';c.style.left=Math.random()*100+'vw';c.style.fontSize=(12+Math.random()*28)+'px';c.style.animationDuration=(4+Math.random()*6)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),10000)}
+function criarMsg(){const m=document.createElement('div');m.className='msg';m.innerText=frases[Math.floor(Math.random()*frases.length)];m.style.top=Math.random()*100+'vh';m.style.fontSize=(14+Math.random()*18)+'px';m.style.animationDuration=(8+Math.random()*8)+'s';document.body.appendChild(m);setTimeout(()=>m.remove(),17000)}
+setInterval(criarCoracao,250);setInterval(criarMsg,1300);
+function surpresa(){alert('Nunuely, você é incrível e merece todo amor do mundo ❤️');}
+</script>
+<script>
+const names=['Nunuely ❤️','Minha Dona ❤️','Minha Princesa ❤️', 'Minha Patyzinha ❤️'];
+let i=0;setInterval(()=>{const h=document.querySelector('h1'); if(h){i=(i+1)%names.length; h.innerText=names[i];}},2500);
+function chuvaBurst(){for(let j=0;j<35;j++){setTimeout(criarCoracao,j*60);}}
+setInterval(chuvaBurst,4000);
+const center=document.querySelector('.center');
+center.addEventListener('mousemove',e=>{center.style.transform=`rotateY(${(e.offsetX/center.offsetWidth-0.5)*12}deg) rotateX(${-(e.offsetY/center.offsetHeight-0.5)*12}deg)`});
+center.addEventListener('mouseleave',()=>center.style.transform='');
+</script>
+</body>
+</html>
