@@ -5,7 +5,127 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Para Você ❤️</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{height:100vh;overflow:hidden;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ff4d88,#ff99bb,#ffd6e7);display:flex;align-items:center;justify-content:center;position:relative} .center{position:relative;z-index:2;text-align:center;color:#fff;padding:30px 40px;border-radius:28px;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);box-shadow:0 20px 60px rgba(0,0,0,.2)} h1{font-size:3rem;margin-bottom:10px;text-shadow:0 0 18px rgba(255,255,255,.7)} p{font-size:1.3rem;opacity:.95}.heart{position:absolute;color:#fff;animation:float linear infinite;opacity:.8}.msg{position:absolute;color:#fff;font-weight:bold;opacity:.45;animation:drift linear infinite;white-space:nowrap} @keyframes float{from{transform:translateY(110vh) scale(.6)}to{transform:translateY(-10vh) scale(1.4)}} @keyframes drift{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}} .pulse{animation:pulse 1.8s infinite} @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}} button{margin-top:18px;padding:12px 18px;border:none;border-radius:999px;background:#fff;color:#ff4d88;font-weight:bold;cursor:pointer} button:hover{transform:scale(1.05)} audio{display:none}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff4d88,#ff99bb,#ffd6e7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* CAIXA CENTRAL */
+.center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  padding: 30px 40px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.14);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  max-width: 90%;
+  transition: transform 0.2s ease;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 18px rgba(255,255,255,.7);
+}
+
+p {
+  font-size: 1.3rem;
+  opacity: .95;
+}
+
+/* CORAÇÕES */
+.heart {
+  position: absolute;
+  color: #fff;
+  animation: float linear infinite;
+  opacity: .8;
+}
+
+@keyframes float {
+  from { transform: translateY(110vh) scale(.6); }
+  to { transform: translateY(-10vh) scale(1.4); }
+}
+
+/* FRASES */
+.msg {
+  position: absolute;
+  color: #fff;
+  font-weight: bold;
+  opacity: .45;
+  animation: drift linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes drift {
+  from { transform: translateX(-20vw); }
+  to { transform: translateX(120vw); }
+}
+
+/* PULSO */
+.pulse {
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* BOTÃO */
+button {
+  margin-top: 18px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  background: #fff;
+  color: #ff4d88;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* 📱 RESPONSIVO */
+@media (max-width: 768px) {
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  .center {
+    padding: 20px;
+    margin: 0 15px;
+    border-radius: 20px;
+  }
+
+  button {
+    width: 100%;
+    font-size: 1rem;
+    padding: 14px;
+  }
+}
 </style>
 </head>
 <body>
